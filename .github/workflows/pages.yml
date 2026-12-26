@@ -1,0 +1,64 @@
+name: Collect & Deploy Pages
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "data/**"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Collect live Mina snapshot
+        run: python3 monitor.py --out-dir data --timeout 15
+
+      - name: Commit updated CC0 snapshot history
+        run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/
+            git commit -m "Update live Mina Mesa snapshot [skip ci]"
+            git push origin main
+          fi
+
+      - name: Assemble Pages bundle
+        run: |
+          rm -rf _site
+          mkdir -p _site/data
+          cp -r site/* _site/
+          cp data/latest.json data/history.jsonl data/history.csv data/metrics.prom _site/data/
+          cp DATA_LICENSE _site/data/LICENSE
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

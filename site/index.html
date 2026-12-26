@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>mina-mesa-watch | Mina Mainnet Health &amp; DT Test Phase Monitor</title>
+  <meta name="description" content="Live multi-endpoint Mina Protocol Mesa mainnet and devnet GraphQL monitor, archive lag tracker, and Decentralized Treasury Test Phase adaptive threshold calculator.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <div>
+          <h1>mina-mesa-watch</h1>
+          <p class="subtitle">Multi-endpoint Mina Mesa GraphQL monitor &amp; Decentralized Treasury Test Phase tracker</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span id="overall-badge" class="status-pill status-loading" role="status" aria-live="polite">Loading snapshot</span>
+        <span id="updated-at" class="muted mono">Waiting for data/latest.json</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="load-error" class="alert alert-critical" role="alert" hidden></div>
+
+    <section class="summary-grid" aria-label="Mainnet summary metrics">
+      <article class="card metric-card">
+        <p class="metric-label">Mainnet Height</p>
+        <p id="kpi-height" class="metric-value mono">-</p>
+        <p id="kpi-hash" class="metric-sub mono">stateHash: -</p>
+      </article>
+      <article class="card metric-card">
+        <p class="metric-label">Mesa Epoch &amp; Slot</p>
+        <p id="kpi-epoch" class="metric-value mono">-</p>
+        <div class="progress-group">
+          <label for="epoch-progress" id="kpi-slot-label" class="metric-sub mono">Slot - / 7,140</label>
+          <progress id="epoch-progress" max="7140" value="0"></progress>
+        </div>
+      </article>
+      <article class="card metric-card">
+        <p class="metric-label">Staking Epoch Ledger</p>
+        <p id="kpi-staking" class="metric-value mono">-</p>
+        <p id="kpi-staking-hash" class="metric-sub mono">ledger: -</p>
+      </article>
+      <article class="card metric-card">
+        <p class="metric-label">Endpoint Consensus</p>
+        <p id="kpi-consensus" class="metric-value mono">-</p>
+        <p id="kpi-price" class="metric-sub mono">MINA/USD: -</p>
+      </article>
+    </section>
+
+    <section class="section" aria-labelledby="findings-heading">
+      <div class="section-head">
+        <h2 id="findings-heading">Live Signals &amp; Findings</h2>
+        <p class="muted">Cross-checked hourly across independent public operators (Minascan and Auro Wallet).</p>
+      </div>
+      <ul id="findings-list" class="findings-list" aria-live="polite">
+        <li class="finding finding-muted">Waiting for live snapshot...</li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="endpoints-heading">
+      <div class="section-head">
+        <h2 id="endpoints-heading">Endpoint Consensus Matrix</h2>
+        <p class="muted">Daemon tip agreement checks overlapping heights in a 5-block window to avoid single-block boundary false alarms.</p>
+      </div>
+      <div tabindex="0" role="region" aria-labelledby="endpoints-table-caption" class="table-wrapper">
+        <table class="data-table endpoints-table">
+          <caption id="endpoints-table-caption" class="sr-only">Live Mina GraphQL daemon and archive endpoint status</caption>
+          <thead>
+            <tr>
+              <th scope="col">Endpoint</th>
+              <th scope="col">Network / Role</th>
+              <th scope="col">Status</th>
+              <th scope="col">Height / Archive Lag</th>
+              <th scope="col">Commit ID</th>
+              <th scope="col">Latency</th>
+              <th scope="col">Peers / Mempool</th>
+            </tr>
+          </thead>
+          <tbody id="endpoints-tbody">
+            <tr><td colspan="7" class="muted">Loading endpoints...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section two-col" aria-labelledby="dt-heading">
+      <div class="card dt-panel">
+        <div class="section-head compact">
+          <h2 id="dt-heading">DT Test Phase Threshold Calculator</h2>
+          <p class="muted">Uses live <code class="inline-code">stakingEpochData.ledger.totalCurrency</code> and the published 1M MINA Test Phase formula (5% participation modifier, 1% bond).</p>
+        </div>
+
+        <div class="calc-control">
+          <div class="calc-label-row">
+            <label for="dt-slider">Requested Grant / Proposal Amount</label>
+            <output id="dt-ask-output" for="dt-slider" class="mono strong">100,000 MINA</output>
+          </div>
+          <input id="dt-slider" type="range" min="10000" max="1000000" step="5000" value="100000">
+          <div class="calc-input-row">
+            <label for="dt-number" class="muted">Exact MINA:</label>
+            <input id="dt-number" type="number" min="0" max="1000000" step="1000" value="100000" class="num-input mono">
+            <span id="dt-share-badge" class="chip mono">10.0% of pool</span>
+          </div>
+        </div>
+
+        <dl class="dt-readout-grid">
+          <div class="readout-item">
+            <dt>USD Equivalent</dt>
+            <dd id="dt-usd" class="mono">-</dd>
+          </div>
+          <div class="readout-item">
+            <dt>1% Proposal Bond</dt>
+            <dd id="dt-bond" class="mono">-</dd>
+          </div>
+          <div class="readout-item">
+            <dt>Required Participation</dt>
+            <dd id="dt-part" class="mono">-</dd>
+          </div>
+          <div class="readout-item">
+            <dt>Required Approval</dt>
+            <dd id="dt-app" class="mono">-</dd>
+          </div>
+        </dl>
+
+        <p class="small-note">
+          Formula from Mina Research Forum
+          <a href="https://forums.minaprotocol.com/t/7123" target="_blank" rel="noopener noreferrer">t/7123</a>
+          and
+          <a href="https://forums.minaprotocol.com/t/7279" target="_blank" rel="noopener noreferrer">t/7279</a>.
+          Abstain votes count toward participation but not approval. Votes must land in at least 5 distinct slots.
+        </p>
+      </div>
+
+      <div class="card timeline-panel">
+        <div class="section-head compact">
+          <h2>Test Phase &amp; Mesa Epoch Schedule</h2>
+          <p class="muted">Published DT cycle dates paired with live slot-derived Mesa epoch projections.</p>
+        </div>
+
+        <ol id="dt-schedule-list" class="timeline-list">
+          <li class="muted">Loading schedule...</li>
+        </ol>
+
+        <h3 class="subheading">Projected Mesa Epochs</h3>
+        <div tabindex="0" role="region" aria-labelledby="epoch-table-caption" class="table-wrapper compact-table">
+          <table class="data-table epochs-table">
+            <caption id="epoch-table-caption" class="sr-only">Projected Mesa epoch start and end UTC timestamps</caption>
+            <thead>
+              <tr>
+                <th scope="col">Epoch</th>
+                <th scope="col">Start (UTC)</th>
+                <th scope="col">End (UTC)</th>
+              </tr>
+            </thead>
+            <tbody id="epochs-tbody">
+              <tr><td colspan="3" class="muted">Loading projections...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section card" aria-labelledby="history-heading">
+      <div class="section-head">
+        <h2 id="history-heading">Snapshot History &amp; Latency Trend</h2>
+        <p class="muted">Appended hourly to CC0 public data files via GitHub Actions.</p>
+      </div>
+      <div id="history-chart" class="chart-box" aria-label="Endpoint latency trend chart">
+        <p class="muted">Loading history.csv...</p>
+      </div>
+      <div class="links-row">
+        <a class="data-link" href="data/latest.json">data/latest.json</a>
+        <a class="data-link" href="data/history.csv">data/history.csv</a>
+        <a class="data-link" href="data/history.jsonl">data/history.jsonl</a>
+        <a class="data-link" href="data/metrics.prom">data/metrics.prom</a>
+        <a class="data-link" href="https://github.com/baijl9924/mina-mesa-watch" target="_blank" rel="noopener noreferrer">Source (MIT) / Data (CC0)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Zero external trackers, zero mock data. Live data fetched directly from Mina mainnet/devnet GraphQL endpoints.</span>
+      <a href="https://forums.minaprotocol.com/t/7280" target="_blank" rel="noopener noreferrer">Mina DT Proposals Thread (t/7280)</a>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
