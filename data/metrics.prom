@@ -3,13 +3,13 @@
 mina_mesa_monitor_up 1
 # HELP mina_mesa_mainnet_height Highest SYNCED mainnet block height observed.
 # TYPE mina_mesa_mainnet_height gauge
-mina_mesa_mainnet_height 585931
+mina_mesa_mainnet_height 586038
 # HELP mina_mesa_mainnet_epoch Current Mesa epoch number.
 # TYPE mina_mesa_mainnet_epoch gauge
 mina_mesa_mainnet_epoch 15
 # HELP mina_mesa_mainnet_slot Current slot within the Mesa epoch.
 # TYPE mina_mesa_mainnet_slot gauge
-mina_mesa_mainnet_slot 3592
+mina_mesa_mainnet_slot 3936
 # HELP mina_mesa_staking_epoch_total_mina Total staking epoch currency in MINA.
 # TYPE mina_mesa_staking_epoch_total_mina gauge
 mina_mesa_staking_epoch_total_mina 1313854946.840039
@@ -31,21 +31,21 @@ mina_mesa_mainnet_commit_drift 1
 # HELP mina_mesa_archive_lag_blocks Archive pendingMaxBlockHeight lag behind mainnet tip.
 # TYPE mina_mesa_archive_lag_blocks gauge
 mina_mesa_endpoint_reachable{endpoint="minascan-mainnet-node",operator="Minascan",network="mainnet",kind="daemon"} 1
-mina_mesa_endpoint_latency_ms{endpoint="minascan-mainnet-node",operator="Minascan",network="mainnet",kind="daemon"} 675
+mina_mesa_endpoint_latency_ms{endpoint="minascan-mainnet-node",operator="Minascan",network="mainnet",kind="daemon"} 715
 mina_mesa_endpoint_synced{endpoint="minascan-mainnet-node",operator="Minascan",network="mainnet",kind="daemon"} 1
 mina_mesa_endpoint_reachable{endpoint="auro-mainnet-node",operator="Auro Wallet",network="mainnet",kind="daemon"} 1
-mina_mesa_endpoint_latency_ms{endpoint="auro-mainnet-node",operator="Auro Wallet",network="mainnet",kind="daemon"} 195
+mina_mesa_endpoint_latency_ms{endpoint="auro-mainnet-node",operator="Auro Wallet",network="mainnet",kind="daemon"} 323
 mina_mesa_endpoint_synced{endpoint="auro-mainnet-node",operator="Auro Wallet",network="mainnet",kind="daemon"} 1
 mina_mesa_endpoint_reachable{endpoint="minascan-mainnet-archive",operator="Minascan",network="mainnet",kind="archive"} 1
-mina_mesa_endpoint_latency_ms{endpoint="minascan-mainnet-archive",operator="Minascan",network="mainnet",kind="archive"} 606
-mina_mesa_archive_lag_blocks{endpoint="minascan-mainnet-archive",operator="Minascan",network="mainnet",kind="archive"} 37744
+mina_mesa_endpoint_latency_ms{endpoint="minascan-mainnet-archive",operator="Minascan",network="mainnet",kind="archive"} 685
+mina_mesa_archive_lag_blocks{endpoint="minascan-mainnet-archive",operator="Minascan",network="mainnet",kind="archive"} 37851
 mina_mesa_endpoint_reachable{endpoint="auro-mainnet-archive",operator="Auro Wallet",network="mainnet",kind="archive"} 1
-mina_mesa_endpoint_latency_ms{endpoint="auro-mainnet-archive",operator="Auro Wallet",network="mainnet",kind="archive"} 195
+mina_mesa_endpoint_latency_ms{endpoint="auro-mainnet-archive",operator="Auro Wallet",network="mainnet",kind="archive"} 303
 mina_mesa_endpoint_reachable{endpoint="minascan-devnet-node",operator="Minascan",network="devnet",kind="daemon"} 0
 mina_mesa_endpoint_synced{endpoint="minascan-devnet-node",operator="Minascan",network="devnet",kind="daemon"} 0
 mina_mesa_endpoint_reachable{endpoint="auro-devnet-node",operator="Auro Wallet",network="devnet",kind="daemon"} 1
-mina_mesa_endpoint_latency_ms{endpoint="auro-devnet-node",operator="Auro Wallet",network="devnet",kind="daemon"} 420
+mina_mesa_endpoint_latency_ms{endpoint="auro-devnet-node",operator="Auro Wallet",network="devnet",kind="daemon"} 481
 mina_mesa_endpoint_synced{endpoint="auro-devnet-node",operator="Auro Wallet",network="devnet",kind="daemon"} 1
 # HELP mina_usd_price Spot MINA price in USD from CoinGecko.
 # TYPE mina_usd_price gauge
-mina_usd_price 0.03544919
+mina_usd_price 0.03420949
